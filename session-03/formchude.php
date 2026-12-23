@@ -1,4 +1,6 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 // session-03/formchude.php
 $topics = [
     ["name" => "Lập trình Web", "count" => 2],
