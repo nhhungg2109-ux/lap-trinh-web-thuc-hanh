@@ -1,5 +1,12 @@
 <?php
 // session-03/formchude.php
+$topics = [
+    ["name" => "Lập trình Web", "count" => 2],
+    ["name" => "Cơ sở dữ liệu", "count" => 1],
+    ["name" => "Mạng máy tính", "count" => 1],
+    ["name" => "Cấu trúc dữ liệu", "count" => 1],
+];
+$selectedTopic = "Mạng máy tính";
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -29,7 +36,6 @@
       color: var(--text);
     }
 
-    /* Thanh điều hướng trên cùng */
     .topbar {
       background: var(--navy);
       color: #fff;
@@ -80,9 +86,7 @@
       cursor: pointer;
     }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.12); }
 
     .nav-btn.active {
       background: #fff;
@@ -100,7 +104,6 @@
       white-space: nowrap;
     }
 
-    /* Khung nội dung chính */
     .page-wrap {
       max-width: 1080px;
       margin: 36px auto;
@@ -144,9 +147,7 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .topic-card:hover {
-      border-color: var(--navy);
-    }
+    .topic-card:hover { border-color: var(--navy); }
 
     .topic-card.active {
       border: 1.5px solid var(--navy);
@@ -165,7 +166,6 @@
       color: var(--muted);
     }
 
-    /* Hộp cấu hình xám nhạt */
     .cfg-box {
       background: var(--panel);
       border: 1px solid var(--border-soft);
@@ -190,122 +190,3 @@
 
     .field select {
       width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-ghost {
-      background: #fff;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover {
-      background: #f8fafc;
-    }
-
-    .btn-navy {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-2);
-    }
-
-    @media (max-width: 900px) {
-      .topics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 640px) {
-      .main-card { padding: 20px; }
-      .topics-grid, .cfg-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">Q</span>
-      <span>QUIZZ TRẮC NGHIỆM THEO CHỦ ĐỀ</span>
-    </div>
-
-    <nav class="nav-group">
-      <button type="button" class="nav-btn" data-nav="login">Đăng nhập</button>
-      <button type="button" class="nav-btn active" data-nav="topics">Chọn chủ đề</button>
-      <button type="button" class="nav-btn" data-nav="quiz">Làm bài</button>
-      <button type="button" class="nav-btn" data-nav="results">Kết quả</button>
-      <button type="button" class="nav-btn" data-nav="crud">Quản lý CRUD</button>
-    </nav>
-
-    <div class="user-pill">Xin chào, nhung@hnmu.edu.vn</div>
-  </header>
-
-  <main class="page-wrap">
-    <div id="view-topics"></div>
-  </main>
-
-  <script>
-    class TopicForm {
-      constructor(app) {
-        this.app = app;
-        this.topics = [
-          "Lập trình Web",
-          "Cơ sở dữ liệu",
-          "Mạng máy tính",
-          "Cấu trúc dữ liệu"
-        ];
-        this.el = document.getElementById("view-topics");
-      }
-
-      render() {
-        const cfg = this.app.config;
-        const questions = Array.isArray(this.app.questions) ? this.app.questions : [];
-
-        this.el.innerHTML = `
-          <div class="main-card">
-            <h2>Chọn chủ đề &amp; cấu hình</h2>
-            <p class="subtitle">Chọn chủ đề rồi bấm Bắt đầu làm bài.</p>
-
-            <div class="topics-grid">
-              ${this.topics.map((t) => {
-                const cnt = questions.filter((q) => q.topic === t).length;
-                const activeClass = cfg.topic === t ? "active" : "";
-                return `
-                  <button type="button" class="topic-card ${activeClass}" data-t="${t}">
-                    <div class="topic-title">${t}</div>
-                    <div class="topic-count">${cnt} câu</div>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-
-            <div class="cfg-box">
-              <div class="cfg-grid">
-                <div class="field">
-                  <label for="cCount">Số câu</label>
-                  <select id="cCount">
-                    <option value="3" ${cfg.count === 3 ? "selected" : ""}>3 câu</option>
